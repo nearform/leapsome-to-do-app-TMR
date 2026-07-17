@@ -1,231 +1,76 @@
-# Design System & Prototype Scaffold
+[README.md](https://github.com/user-attachments/files/30132554/README.md)
+# To do — Todo App (Designer Track prototype)
 
-> A flexible design system and prototyping workspace ready to customize for your project.
+A frontend-only Todo app prototype demonstrating Spec-Driven Development: a PRD defines the behavior, states, and visual system; the prototype is built to match it; and the PRD is updated back when the build surfaces a decision the spec hadn't made yet.
 
-## What is This?
+No backend. All data is static/mock, in-memory, with simulated network delays and failures to exercise loading and error states on purpose.
 
-This is a comprehensive **design system scaffold** and interactive prototyping workspace. It provides a complete foundation that designers and developers can clone and customize for any project. The scaffold includes:
+## Tech stack
 
-1. **Design System** - A complete library of reusable UI components, design tokens, and patterns
-2. **Prototype Workspace** - An interactive environment for building and presenting user journey prototypes
-3. **Canvas** - A zoomable canvas for viewing all journeys and screens in one place
+- **Next.js 16** (App Router)
+- **React 19**, **TypeScript**
+- **Tailwind CSS** + **CVA** / **tailwind-merge** for variant styling
+- **Gluestack-style UI components** (`prototype-ui`) — compound patterns, built for RN-ready reuse
+- **Lucide** icons
+- **Nearform design tokens** (Midnight `#000E38`, Brand Green `#00E5A4`, Inter)
+- Static/mock data only — no backend or API; in-memory state with simulated delays and failures
 
-Built with Next.js 16 and React 19, this scaffold provides everything needed to design and prototype applications.
+## Setup
 
-## Features
-
-### Design System
-- **Nearform brand-wired** - Midnight + Green primary palette, Inter for everything, Bitter reserved for callouts; full `nf.*` palette available in Tailwind
-- **Surface-aware accents** - Default CTAs are Midnight-on-white (light) or Green-on-Midnight (dark); wrap any band in `<div className="surface-inverse">` to flip the local surface and watch every nested CTA, badge, border, and focus ring re-pair correctly
-- **Square by default** - Buttons, cards, inputs, modals, tabs, badges and the rest render with 0 radius; only inherently circular controls (avatars, switch tracks, slider thumbs, progress bars, FAB) stay round
-- **Accessibility-first sizing** - 44×44 minimum tap targets at default size, 4px focus-ring offset across components, brand Blue focus rings on light surfaces and Green on dark
-- **WCAG-safe pairings** - White-on-Green and Green-on-white text combinations are impossible to produce by accident; the `text-on-accent` token always resolves to the contrast-passing color for the active surface
-- **Dark & Light Mode** - Light theme is white-with-Midnight, dark theme is Midnight-with-white; Green stays the same in both as the brand glint
-- **TypeScript** - Full type safety and excellent developer experience
-
-### Prototyping
-- **Journey-Based Structure** - Organize prototypes into user journeys
-- **Interactive Pages** - Fully functional React pages with working navigation
-- **Canvas View** - Zoomable canvas showing all journeys and screens
-- **Customizable Frames** - Support for different screen heights per page
-
-## Quick Start
-
-### Prerequisites
-
-- Node.js 18+
-- npm, yarn, pnpm, or bun
-
-### Installation
+Requires Node 20+ (Next.js 16 / React 19 baseline — `[ASSUMPTION]`, confirm against your actual `.nvmrc`/`engines` field if one exists).
 
 ```bash
-# Clone the repository
-git clone https://github.com/nearform/ignite.git my-project
-cd my-project/packages/Design\ Scaffolding\ Mobile
-
-# Install dependencies
+git clone https://github.com/nearform/leapsome-to-do-app-TMR
+cd leapsome-to-do-app-TMR
 npm install
-
-# Start development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+Open `http://localhost:3000`.
 
-## Navigation
+## The PRD is the source of truth
 
-| Route | Description |
-|-------|-------------|
-| `/` | Homepage with navigation to Design System and Prototype |
-| `/design-system` | Component showcase and design token documentation |
-| `/design-system/foundations` | Colors, typography, icons, and form components |
-| `/prototype` | Prototype workspace landing page |
-| `/prototype/journeys` | All registered user journeys |
-| `/canvas` | Canvas view of all journeys |
+This repo ships alongside a PRD document (`prd-BMAD-To-do_Tam.md`) that defines:
 
-## Project Structure
+- The four core actions and three UI states (§4)
+- Every functional requirement, numbered and stable (FR-1 through FR-8)
+- The full visual system — brand, colour, type, motion, surfaces (§10)
+- A per-page, per-component, per-state colour reference (§9.1)
+- A dated decision log explaining every deviation from the original scope, and why
 
-```
-src/
-├── app/
-│   ├── design-system/       # Design system showcase
-│   │   └── foundations/     # Colors, typography, icons
-│   ├── prototype/
-│   │   └── journeys/        # User journey prototypes
-│   │       └── todo-app/    # Personal "To do" app journey
-│   ├── canvas/              # Canvas view of all journeys
-│   ├── globals.css          # Global styles and CSS variables
-│   └── layout.tsx           # Root layout with theme provider
-│
-├── components/
-│   ├── designsystem-ui/     # Design system documentation components
-│   └── ui/                  # Design system components
-│       ├── button/
-│       ├── card/
-│       ├── input/
-│       ├── tabs/
-│       └── ...              # Additional components
-│
-└── lib/
-    ├── data/
-    │   ├── journeys-registry.ts  # Journey registration
-    │   └── todos.ts              # Todo helpers / simulation
-    ├── types/
-    │   ├── journey.ts       # Journey type definitions
-    │   └── todo.ts          # Todo type definitions
-    └── utils.ts             # Utility functions
-```
+If the code and the PRD ever disagree, that's a bug in one of them — not a judgment call to make silently. Update the PRD first, log the reasoning, then change the code.
 
-## Components
+## AI-assisted, spec-driven workflow
 
-### Layout Components
-- **Box** - Flexible container component
-- **Stack** - Flexbox layouts (HStack/VStack)
-- **Center** - Centering utility
-- **Divider** - Visual separator
-- **Card** - Container with header, content, and footer
+This prototype wasn't built from the PRD once and left alone — the PRD and the Cursor build stayed in a loop:
 
-### Form Components
-- **Button** - Multiple variants, sizes, and states
-- **Input** - Form inputs with validation states
-- **Checkbox** - Checkbox with label
-- **Switch** - Toggle switch
-- **Select** - Dropdown select
+1. **Draft PRD.** A short designer-track brief defined the four core actions, mock data, and the three required UI states, with explicit non-goals (no accounts, no search, no filtering/sorting, no pagination, no backend).
+2. **Reconciliation via a PRD coach persona in Claude.** Each change during implementation was brought back to a structured PRD-coaching conversation rather than just typed into the doc. Every proposed deviation from the original scope was surfaced as an explicit conflict *before* being accepted — for example, a request to add search and pagination to demonstrate a loading state was flagged as scope creep into the PRD's own non-goals, and rejected in favor of a simulated fetch delay instead. Accepted changes were logged with a dated rationale in the PRD's Decisions section, so the "why" survives even after the "what" is old news.
+3. **Diagramming before building.** Branching logic (notably the Create-todo flow: duplicate check → loading → save success or deterministic/random failure) was sketched with Claude's inline diagram tool and confirmed before it was implemented in Cursor, catching one real conflict early — the original "instant, no perceptible delay" requirement directly contradicted showing a loading spinner on every action, resolved by splitting instant (Complete/Delete) from loading (Create/initial load).
+4. **Screenshots closed the loop.** Once built in Cursor, screenshots of the actual UI were fed back into the PRD conversation to correct assumptions that didn't survive contact with a real build — e.g. the Retry button was assumed to be a filled red CTA; the real build uses an outline button (Midnight border and label), and §9.1 was corrected against the screenshot rather than left as a stale guess.
+5. **Net effect:** the PRD's component/state reference and visual system sections track the actual build, not a one-time brief — treat them as living documentation, not a historical artifact.
 
-### Display Components
-- **Badge** - Status indicators and labels
-- **Avatar** - User images with badges
-- **Heading** - Typography headings
-- **Text** - Typography text
-- **Tabs** - Tab navigation
+## Intentional scope tweaks vs. the original brief
 
-### Feedback Components
-- **Alert** - Feedback messages
-- **Spinner** - Loading spinner
-- **Progress** - Progress indicators
-- **Skeleton** - Loading placeholders
+Added deliberately, each cross-referenced in the PRD's Decisions log:
 
-### Overlay Components
-- **Modal** - Dialog overlays
-- **Drawer** - Side panel navigation
-- **Tooltip** - Hover tooltips
+- **Duplicate-content validation** on Create (FR-8) — case-insensitive, Active todos only, with a named, actionable Validation Error.
+- **Deterministic error trigger:** a description containing "error" (case-insensitive) fails the save on purpose, alongside the original random ~25% load/retry failure (FR-7) — a repeatable way to demo the Error State on demand.
+- **Keyboard accessibility** on the delete-confirmation modal (FR-4): focus trap, Escape to cancel, Enter/Space to activate, focus returns to the triggering button on close.
+- **Explicit Nearform visual system** and a full per-component, per-state colour reference (§10, §9.1), so the prototype can be rebuilt or extended from the PRD alone.
 
-## Customization
+Rejected, to stay inside the original non-goals:
 
-See [docs/installation.md](./docs/installation.md) for detailed customization instructions:
+- **Search and pagination** were proposed as a way to demonstrate the loading state and explicitly turned down — both are adjacent to the PRD's stated exclusions (filtering, sorting, pagination), and a simulated delay achieves the same demo goal without adding user-facing scope.
 
-- **Logo Replacement** - How to add your brand logo
-- **Design Tokens** - Customizing colors, typography, spacing
-- **Custom Components** - Adding new components
-- **Creating Journeys** - Building user journey prototypes
+## What I learned
 
-To **replace the design system** with a different UI library (e.g. Material UI, Radix UI), follow the phased guide in [docs/migration-plan.md](./docs/migration-plan.md).
+Going through this project taught me that Claude isn't just a drafting tool for a PRD, it's a workflow: the PRD-coach persona and its inline diagramming kept every scope change honest against the original brief instead of letting requirements drift silently, while Cursor turned that same spec into a real, working prototype I could screenshot and feed straight back into the PRD conversation to correct assumptions that didn't survive contact with the build. Layering in other AI tools for brainstorming, deep research on benchmarks and comparable products, mapping the opportunity space, and pulling in best-practice patterns for design and requirements structure meant discovery and requirements work that used to take days of scattered research collapsed into a tight, traceable loop — and the artifacts that came out the other side (the PRD, the component/state reference, the user stories) were specific and testable enough that a developer could pick them up and build without having to chase me down for the decisions behind them.
 
-## Creating Journeys
+## Known open items
 
-Journeys are collections of related prototype pages. To create a new journey:
+Flagged in the PRD rather than guessed silently — confirm before treating these as final:
 
-1. **Create the journey folder:**
-   ```
-   src/app/prototype/journeys/my-journey/
-   ```
-
-2. **Add journey metadata** (`_journey.ts`):
-   ```typescript
-   import type { JourneyConfig } from '@/lib/types/journey';
-
-   export const journey: JourneyConfig = {
-     id: 'my-journey',
-     title: 'My Journey',
-     description: 'Description of the journey',
-     status: 'in-progress', // 'draft' | 'in-progress' | 'completed'
-     pages: [
-       { 
-         id: 'page-one', 
-         name: 'Page One', 
-         path: '/prototype/journeys/my-journey/page-one',
-       },
-     ],
-   };
-   ```
-
-3. **Register the journey** in `src/lib/data/journeys-registry.ts`
-
-4. **Create page folders** with `page.tsx` files for each screen
-
-For detailed instructions, see [docs/start-here.md](./docs/start-here.md).
-
-## Design Tokens
-
-### Colors
-Semantic color system with light/dark theme support:
-- **Backgrounds**: `bg-base`, `bg-elevated`, `bg-secondary`, `bg-tertiary`
-- **Text**: `text-primary`, `text-body`, `text-secondary`, `text-tertiary`
-- **Borders**: `border-standard`, `border-subtle`, `border-decorative`
-- **Accent**: `accent`, `accent-light`, `accent-dark`
-- **Status**: `success`, `info`, `warning`, `error`
-
-### Typography
-- **Font**: Inter (Variable)
-- **Sizes**: 6px to 36px scale
-- **Weights**: Light (300) to Bold (700)
-
-### Spacing
-4px base unit system: `space-1` (4px) to `space-24` (96px)
-
-### Border Radius
-`radius-none` (0px) to `radius-full` (9999px)
-
-## Tech Stack
-
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
-- **UI Library**: [React 19](https://react.dev/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Utilities**: class-variance-authority, tailwind-merge, clsx
-
-## Scripts
-
-```bash
-npm run dev      # Start development server
-npm run build    # Build for production
-npm run start    # Start production server
-npm run lint     # Run ESLint
-```
-
-## Documentation
-
-- **Designer Guide**: [docs/start-here.md](./docs/start-here.md) - Non-technical guide for designers
-- **Installation Guide**: [docs/installation.md](./docs/installation.md) - Customization instructions
-- **Migration Plan**: [docs/migration-plan.md](./docs/migration-plan.md) - Step-by-step guide for migrating the design system (e.g. swapping the current UI library for another); includes discovery, component mapping, phased steps, and verification
-- **Next.js Docs**: [nextjs.org/docs](https://nextjs.org/docs)
-- **Tailwind CSS Docs**: [tailwindcss.com/docs](https://tailwindcss.com/docs)
-
-## Contributing
-
-1. Follow existing component patterns and naming conventions
-2. Use design tokens from the established system
-3. Ensure accessibility standards are met
-4. Add new components to the design system showcase
-5. Update documentation as needed
+- Most hover/pressed/disabled colours in §9.1 are `[ASSUMPTION]`, derived from the confirmed base palette, not from a design file.
+- Whether the Empty State needs its own CTA button or stays copy-only.
+- Keyboard operability is only specified for the delete modal; the input, submit button, and completion toggle don't have documented keyboard behavior yet.
