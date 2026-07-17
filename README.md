@@ -72,7 +72,7 @@ src/
 │   │   └── foundations/     # Colors, typography, icons
 │   ├── prototype/
 │   │   └── journeys/        # User journey prototypes
-│   │       └── banking/     # Sample banking journey
+│   │       └── todo-app/    # Personal "To do" app journey
 │   ├── canvas/              # Canvas view of all journeys
 │   ├── globals.css          # Global styles and CSS variables
 │   └── layout.tsx           # Root layout with theme provider
@@ -89,9 +89,10 @@ src/
 └── lib/
     ├── data/
     │   ├── journeys-registry.ts  # Journey registration
-    │   └── banking.json          # Sample data
+    │   └── todos.ts              # Todo helpers / simulation
     ├── types/
-    │   └── journey.ts       # Journey type definitions
+    │   ├── journey.ts       # Journey type definitions
+    │   └── todo.ts          # Todo type definitions
     └── utils.ts             # Utility functions
 ```
 

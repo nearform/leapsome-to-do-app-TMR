@@ -1,9 +1,9 @@
 /**
  * Journey Registry
- * 
+ *
  * Central registry for all journeys in the prototype.
  * Import journey configs from each journey folder and export them here.
- * 
+ *
  * To add a new journey:
  * 1. Create the journey folder at src/app/prototype/journeys/[journey-name]/
  * 2. Create the _journey.ts file with journey metadata
@@ -11,14 +11,14 @@
  */
 
 import type { JourneyConfig } from '@/lib/types/journey';
-import { journey as banking } from '@/app/prototype/journeys/banking/_journey';
+import { journey as todoApp } from '@/app/prototype/journeys/todo-app/_journey';
 
 /**
  * All registered journeys
  * Add new journey imports here
  */
 export const journeys: JourneyConfig[] = [
-  banking,
+  todoApp,
 ];
 
 /**

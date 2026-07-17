@@ -4,6 +4,35 @@ Changelog of changes made during development sessions.
 
 ---
 
+## 2026-07-17
+
+### To do — PRD prototype (as-built)
+- Rebuilt journey `todo-app` at `/prototype/journeys/todo-app/app` from the attached PRDs: empty start, skeleton loading (0.5s default), random load error (~25%), Tweaks for delay/error rate, create/complete/delete-with-confirm, duplicate active validation, header count, responsive max-width ~600px column.
+- Registered in `journeys-registry.ts`; helpers in `src/lib/data/todos.ts` and types in `src/lib/types/todo.ts`.
+- Set Add button background to Brand Green (`#00E5A4` / `bg-nf-green`) with Midnight label for contrast.
+- Fixed `AlertDialog` keyboard support: initial focus into the dialog, Tab/Shift+Tab focus trap, Escape to close, and focus restore on dismiss.
+- Updated look/feel and behaviour from PRD canvas v3: Nearform palette (§9.1/§10), Brand Green completion toggle + Midnight check, text-only Empty State, red Error/Retry treatments, create save failure when description contains "error", dialog Cancel focus + Confirm CTA, focus return to Delete trigger.
+- Matched attached mock: `bg-nf-midnight-10` page, green accent bar + bold “To do_”, dashed empty-state card with mint check icon, mock copy, DS tokens (`nf-*`, `decorative-accent`, `error`), generous spacing.
+- Restyled delete dialog to match mock: “Delete this task?”, slate backdrop, 20px radius card, Cancel outline + purple (`nf-purple`) Delete CTA, tighter title/body spacing.
+- Forced modal mock styles (`!rounded-[20px]`, slate backdrop, purple Delete / outline Cancel) so DS defaults no longer override the attached design.
+- Set “To do_” title to Inter Medium (`font-medium` / 500) with fluid size `clamp(28px, 6vw, 40px)`.
+- Restyled Error State to match mock: white card, pink circular “!” badge, Midnight headline, simulated-failure copy, outline navy Retry button.
+- Retry clears the input field; create failures return to the list/empty state without re-submitting the failing description.
+
+### Cleared all journeys and prototypes
+- Removed every journey folder under `src/app/prototype/journeys/` (including Todo App) and related mock data/types (`todos.ts`, `todo.ts`).
+- Emptied `journeys-registry.ts` and `public/screenshots/manifest.json`; left prototype/canvas infrastructure in place for new journeys.
+- Updated README, start-here, and installation docs to reflect an empty journey workspace.
+
+### Removed banking sample journey
+- Deleted `src/app/prototype/journeys/banking/`, `src/lib/data/banking.json`, and `public/screenshots/banking/`.
+- Cleared banking entries from `journeys-registry.ts` and `public/screenshots/manifest.json`.
+
+### Todo App prototype journey
+- Built then later removed the PRD-driven personal Todo app journey (see “Cleared all journeys” above).
+
+---
+
 ## 2026-05-11
 
 ### Prototype hydration fix + screenshot refresh

@@ -85,12 +85,10 @@ Central registry imports all journeys:
 ```typescript
 // src/lib/data/journeys-registry.ts
 import type { JourneyConfig } from '@/lib/types/journey';
-import { journey as banking } from '@/app/prototype/journeys/banking/_journey';
-import { journey as checkoutFlow } from '@/app/prototype/journeys/checkout-flow/_journey';
+// import { journey as example } from '@/app/prototype/journeys/example/_journey';
 
 export const journeys: JourneyConfig[] = [
-  banking,
-  checkoutFlow,
+  // example,
 ];
 
 export function getJourney(id: string): JourneyConfig | undefined {
