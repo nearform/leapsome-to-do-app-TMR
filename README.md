@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/30132554/README.md)
 # To do — Todo App (Designer Track prototype)
 
 A frontend-only Todo app prototype demonstrating Spec-Driven Development: a PRD defines the behavior, states, and visual system; the prototype is built to match it; and the PRD is updated back when the build surfaces a decision the spec hadn't made yet.
